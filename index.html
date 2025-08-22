@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de Livros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+</head>
+<body>
+
+<div class="alert alert-primary" role="alert" style="text-align: center;">
+   <h1>API de Livros</h1>
+    <p>Cadastro e listagem de livros</p>
+</div>
+    <form action="{{ url_for('adicionar_livro') }}" method="POST" class="mb-3">
+        <h2>Cadastrar Novo Livro</h2>
+        <br>
+        <input type="text" name="titulo" placeholder="Título" required class="form-label">
+        <input type="text" name="autor" placeholder="Autor" required class="form-label">
+        <input type="text" name="genero" placeholder="Gênero"class="form-label">
+        <input type="number" name="ano_publicacao" placeholder="Ano de Publicação" class="form-label">
+        <br>
+        <button type="submit" class="btn btn-primary">Cadastrar Livro</button>
+    </form>
+
+    <div class="book-list">
+        <h2>Livros Cadastrados</h2>
+        {% for livro in livros %}
+            <div class="book-item">
+                <strong>{{ livro.titulo }}</strong> — {{ livro.autor }}<br>
+                {{ livro.genero }} | {{ livro.ano_publicacao }}
+                <br>
+                <a href="{{ url_for('editar_livro', id=livro.id) }}">Editar</a> |
+                <a href="{{ url_for('deletar_livro', id=livro.id) }}">Excluir</a>
+            </div>
+            <hr>
+        {% else %}
+            <p>Nenhum livro cadastrado.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
